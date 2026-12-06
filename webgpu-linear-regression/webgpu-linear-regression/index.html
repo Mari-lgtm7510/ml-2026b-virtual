@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <title>WebGPU Linear Regression Benchmark</title>
+    <style>
+        body { font-family: system-ui, sans-serif; padding: 2rem; max-width: 1100px; margin: auto; }
+        .controls { margin-bottom: 1.5rem; padding: 1rem; background: #f4f4f9; border-radius: 8px; }
+        button { padding: 10px 16px; font-size: 14px; cursor: pointer; margin-right: 8px; }
+        .charts-grid { display: grid; grid-template-columns: 1fr; gap: 2rem; margin-top: 2rem; }
+        .chart-box { background: #fff; border: 1px solid #ddd; padding: 1rem; border-radius: 8px; }
+        pre { background: #111; color: #0f0; padding: 1rem; max-height: 220px; overflow-y: auto; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h2>Regresión Lineal Vectorizada en WebGPU (WGSL) — Benchmarks y Gráficas</h2>
+    
+    <div class="controls">
+        <button id="runBtn">1. Ejecutar WebGPU Nativo (WGSL)</button>
+        <button id="runTfBtn">2. Ejecutar Baseline TensorFlow.js</button>
+        <hr style="margin: 1rem 0;" />
+        <label><strong>Cargar CSVs para graficar:</strong></label><br/><br/>
+        WebGPU Nativo CSV: <input type="file" id="fileNative" accept=".csv" />
+        TensorFlow.js CSV: <input type="file" id="fileTfjs" accept=".csv" />
+        <button id="plotBtn" style="background: #1b9e77; color: white; border: none; border-radius: 4px;">
+            Generar Gráficas desde CSV
+        </button>
+    </div>
+
+    <pre id="log"></pre>
+
+    <div class="charts-grid">
+        <div class="chart-box"><canvas id="chartEpochTime"></canvas></div>
+        <div class="chart-box"><canvas id="chartSpeedup"></canvas></div>
+        <div class="chart-box"><canvas id="chartMSE"></canvas></div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
